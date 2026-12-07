@@ -432,8 +432,12 @@ def smooth(lr, fwhm=None, sigma=None, space="onavg-ico32", mask=None, keep_sum=F
         Smoothing matrix. Can be applied to data matrix ``X`` as ``X @ M``.
     """
     if lr == "lr":
-        lh = smooth("l", fwhm=fwhm, space=space, mask=mask, keep_sum=keep_sum)
-        rh = smooth("r", fwhm=fwhm, space=space, mask=mask, keep_sum=keep_sum)
+        lh, rh = (
+            smooth(
+                hemi, fwhm=fwhm, sigma=sigma, space=space, mask=mask, keep_sum=keep_sum
+            )
+            for hemi in "lr"
+        )
         M = sparse.block_diag([lh, rh], format="csr")
         return M
 
